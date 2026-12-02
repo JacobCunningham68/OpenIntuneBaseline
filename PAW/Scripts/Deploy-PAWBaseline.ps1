@@ -19,7 +19,7 @@
 
 .EXAMPLE
     # Dry-run preview (makes zero changes in Entra/Intune)
-    ./PAW/Scripts/Deploy-PAWBaseline.ps1 -DeployPAW -DeployWindows365 -DeployAdminToolsScript -DeployWindowsApp -WhatIf
+    ./PAW/Scripts/Deploy-PAWBaseline.ps1 -DeployPAW -DeployWindows365 -DeployAdminToolsScript -DeployWindowsApp -DeployConditionalAccess -WhatIf
 
 .EXAMPLE
     # Full deployment including Report-Only Conditional Access policies
@@ -46,6 +46,7 @@ $ErrorActionPreference = 'Stop'
 $PawRoot  = Split-Path -Parent $PSScriptRoot
 $RepoRoot = Split-Path -Parent $PawRoot
 $W365Root = Join-Path $RepoRoot 'WINDOWS365'
+$Failures = [System.Collections.Generic.List[string]]::new()
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -72,12 +73,43 @@ function Invoke-GraphJson {
     return Invoke-MgGraphRequest -Method $Method -Uri $Uri
 }
 
+function Invoke-GraphGetAll ([Parameter(Mandatory)][string]$Uri) {
+    $items   = [System.Collections.Generic.List[object]]::new()
+    $nextUri = $Uri
+    while ($nextUri) {
+        $resp = Invoke-GraphJson -Method GET -Uri $nextUri
+        if ($resp -is [System.Collections.IDictionary] -and $resp.Contains('value') -and $null -ne $resp['value']) {
+            foreach ($entry in $resp['value']) {
+                $items.Add($entry)
+            }
+        }
+        $nextUri = if ($resp -is [System.Collections.IDictionary] -and $resp.Contains('@odata.nextLink')) {
+            $resp['@odata.nextLink']
+        } else {
+            $null
+        }
+    }
+    return , $items.ToArray()
+}
+
+function Get-ItemPropertySafe ([object]$Item, [string]$PropertyName) {
+    if ($null -eq $Item) { return $null }
+    if ($Item -is [System.Collections.IDictionary]) {
+        return $(if ($Item.Contains($PropertyName)) { $Item[$PropertyName] } else { $null })
+    }
+    if ($Item.PSObject.Properties[$PropertyName]) {
+        return $Item.$PropertyName
+    }
+    return $null
+}
+
 function Ensure-SecurityGroup ([string]$DisplayName, [string]$Description) {
     $escaped = $DisplayName.Replace("'", "''")
-    $existing = Invoke-GraphJson -Method GET -Uri "https://graph.microsoft.com/v1.0/groups?`$filter=displayName eq '$escaped'&`$select=id,displayName"
-    if ($existing.value.Count -gt 0) {
-        Write-Host "  [Group Exists] $DisplayName ($($existing.value[0].id))" -ForegroundColor DarkGray
-        return $existing.value[0]
+    $existing = Invoke-GraphGetAll -Uri "https://graph.microsoft.com/v1.0/groups?`$filter=displayName eq '$escaped'&`$select=id,displayName"
+    if ($existing.Count -gt 0) {
+        $gid = Get-ItemPropertySafe $existing[0] 'id'
+        Write-Host "  [Group Exists] $DisplayName ($gid)" -ForegroundColor DarkGray
+        return $existing[0]
     }
 
     if ($PSCmdlet.ShouldProcess($DisplayName, 'Create Entra Security Group')) {
@@ -90,33 +122,45 @@ function Ensure-SecurityGroup ([string]$DisplayName, [string]$Description) {
             securityEnabled = $true
         }
         $created = Invoke-GraphJson -Method POST -Uri 'https://graph.microsoft.com/v1.0/groups' -Body $body
-        Write-Host "  [Group Created] $DisplayName ($($created.id))" -ForegroundColor Green
+        $gid = Get-ItemPropertySafe $created 'id'
+        Write-Host "  [Group Created] $DisplayName ($gid)" -ForegroundColor Green
         return $created
     }
     return @{ id = '00000000-0000-0000-0000-000000000000'; displayName = $DisplayName }
 }
 
 function Ensure-AssignmentFilter ([string]$DisplayName, [string]$Rule, [string]$Description) {
-    $existing = Invoke-GraphJson -Method GET -Uri 'https://graph.microsoft.com/beta/deviceManagement/assignmentFilters'
-    $match = $existing.value | Where-Object { $_.displayName -eq $DisplayName } | Select-Object -First 1
+    $existing = Invoke-GraphGetAll -Uri 'https://graph.microsoft.com/beta/deviceManagement/assignmentFilters'
+    $match = $existing | Where-Object { (Get-ItemPropertySafe $_ 'displayName') -eq $DisplayName } | Select-Object -First 1
     if ($match) {
-        Write-Host "  [Filter Exists] $DisplayName ($($match.id))" -ForegroundColor DarkGray
+        $fid = Get-ItemPropertySafe $match 'id'
+        Write-Host "  [Filter Exists] $DisplayName ($fid)" -ForegroundColor DarkGray
         return $match
     }
 
     if ($PSCmdlet.ShouldProcess($DisplayName, "Create Intune Assignment Filter: $Rule")) {
         $body = @{
-            displayName = $DisplayName
-            description = $Description
-            platform    = 'windows10AndLater'
-            rule        = $Rule
+            displayName   = $DisplayName
+            description   = $Description
+            platform      = 'windows10AndLater'
+            rule          = $Rule
             roleScopeTags = @('0')
         }
         $created = Invoke-GraphJson -Method POST -Uri 'https://graph.microsoft.com/beta/deviceManagement/assignmentFilters' -Body $body
-        Write-Host "  [Filter Created] $DisplayName ($($created.id))" -ForegroundColor Green
+        $fid = Get-ItemPropertySafe $created 'id'
+        Write-Host "  [Filter Created] $DisplayName ($fid)" -ForegroundColor Green
         return $created
     }
     return @{ id = '00000000-0000-0000-0000-000000000000'; displayName = $DisplayName }
+}
+
+function Test-SkipGraphProperty ([string]$Key, [bool]$IsTopLevel) {
+    if ($Key -match '^#microsoft\.graph\.') { return $true }
+    if ($Key -match '@odata\.(context|id|editLink|associationLink|navigationLink)$') { return $true }
+    if ($Key -in @('assignments', 'groupAssignments', 'deviceStatuses', 'userStatuses', 'deviceStatusOverview', 'userStatusOverview', 'deviceSettingStateSummaries', 'driverInventories')) { return $true }
+    if ($Key -match '^(createdDateTime|lastModifiedDateTime|supportsScopeTags|version|settingCount|creationSource|priorityMetaData|inventorySyncStatus|deviceReporting|newUpdates)(\@odata\.type)?$') { return $true }
+    if ($IsTopLevel -and $Key -eq 'id') { return $true }
+    return $false
 }
 
 function ConvertTo-CleanGraphPayload ([object]$Node, [switch]$IsTopLevel) {
@@ -129,22 +173,22 @@ function ConvertTo-CleanGraphPayload ([object]$Node, [switch]$IsTopLevel) {
         return , @($arr)
     }
 
-    if ($Node -is [PSCustomObject] -or $Node -is [System.Collections.IDictionary]) {
+    if ($Node -is [System.Collections.IDictionary]) {
         $clean = [ordered]@{}
-        $props = if ($Node -is [System.Collections.IDictionary]) { $Node.GetEnumerator() } else { $Node.PSObject.Properties }
+        foreach ($entry in $Node.GetEnumerator()) {
+            $k = [string]$entry.Key
+            if (Test-SkipGraphProperty -Key $k -IsTopLevel $IsTopLevel.IsPresent) { continue }
+            $clean[$k] = ConvertTo-CleanGraphPayload -Node $entry.Value
+        }
+        return [PSCustomObject]$clean
+    }
 
-        foreach ($p in $props) {
-            $k = $p.Name ?? $p.Key
-            $v = $p.Value
-
-            # Strip Graph export metadata, navigation links, and read-only server properties
-            if ($k -match '^#microsoft\.graph\.') { continue }
-            if ($k -match '@odata\.(context|id|editLink|associationLink|navigationLink)$') { continue }
-            if ($k -in @('assignments', 'groupAssignments', 'deviceStatuses', 'userStatuses', 'deviceStatusOverview', 'userStatusOverview', 'deviceSettingStateSummaries', 'driverInventories')) { continue }
-            if ($k -match '^(createdDateTime|lastModifiedDateTime|supportsScopeTags|version|settingCount|creationSource|priorityMetaData|inventorySyncStatus|deviceReporting|newUpdates)(\@odata\.type)?$') { continue }
-            if ($IsTopLevel -and $k -eq 'id') { continue }
-
-            $clean[$k] = ConvertTo-CleanGraphPayload -Node $v
+    if ($Node -is [PSCustomObject]) {
+        $clean = [ordered]@{}
+        foreach ($p in $Node.PSObject.Properties) {
+            $k = $p.Name
+            if (Test-SkipGraphProperty -Key $k -IsTopLevel $IsTopLevel.IsPresent) { continue }
+            $clean[$k] = ConvertTo-CleanGraphPayload -Node $p.Value
         }
         return [PSCustomObject]$clean
     }
@@ -170,11 +214,19 @@ function Import-PolicyFolder {
     $uri = $endpointMap[$Category]
     $nameProp = if ($Category -eq 'SettingsCatalog') { 'name' } else { 'displayName' }
 
-    $existingResp = Invoke-GraphJson -Method GET -Uri "$uri`?`$top=999"
+    try {
+        $existingItems = Invoke-GraphGetAll -Uri $uri
+    } catch {
+        $msg = "[$Category] Could not query endpoint $uri : $($_.Exception.Message)"
+        Write-Warning $msg
+        $Failures.Add($msg)
+        return
+    }
+
     $existingNames = @{}
-    foreach ($item in $existingResp.value) {
-        $n = $item.$nameProp
-        if ($n) { $existingNames[$n] = $item.id }
+    foreach ($item in $existingItems) {
+        $n = Get-ItemPropertySafe $item $nameProp
+        if ($n) { $existingNames[$n] = Get-ItemPropertySafe $item 'id' }
     }
 
     foreach ($file in (Get-ChildItem -Path $FolderPath -Filter '*.json' | Sort-Object Name)) {
@@ -205,8 +257,15 @@ function Import-PolicyFolder {
         }
 
         if ($PSCmdlet.ShouldProcess($policyTitle, "Import $Category policy")) {
-            $created = Invoke-GraphJson -Method POST -Uri $uri -Body $payload
-            Write-Host "  [Imported] $policyTitle ($($created.id))" -ForegroundColor Green
+            try {
+                $created = Invoke-GraphJson -Method POST -Uri $uri -Body $payload
+                $cid = Get-ItemPropertySafe $created 'id'
+                Write-Host "  [Imported] $policyTitle ($cid)" -ForegroundColor Green
+            } catch {
+                $msg = "[$Category] Failed '$policyTitle': $($_.Exception.Message)"
+                Write-Warning "  $msg"
+                $Failures.Add($msg)
+            }
         }
     }
 }
@@ -228,8 +287,13 @@ if ($DeployConditionalAccess) {
 }
 
 $ctx = Get-MgContext
-if (-not $ctx) {
-    Write-Host "Connecting to Microsoft Graph..." -ForegroundColor Cyan
+$missingScopes = if ($ctx) {
+    $requiredScopes | Where-Object { $_ -notin $ctx.Scopes }
+} else {
+    $requiredScopes
+}
+if (-not $ctx -or $missingScopes) {
+    Write-Host "Connecting to Microsoft Graph (requesting required scopes)..." -ForegroundColor Cyan
     Connect-MgGraph -Scopes $requiredScopes -NoWelcome
 }
 
@@ -243,7 +307,8 @@ $grpBreakGlass = Ensure-SecurityGroup $BreakGlassGroupName 'Emergency break-glas
 $fltPaw  = Ensure-AssignmentFilter 'Filter-PAW-Devices' '(device.enrollmentProfileName -eq "PAW") or (device.deviceCategory -eq "PAW")' 'Matches physical Privileged Access Workstations'
 $fltW365 = Ensure-AssignmentFilter 'Filter-W365-CloudPCs' '(device.model -startsWith "Cloud PC")' 'Matches Windows 365 Cloud PCs'
 
-$pawAdminsSid = ConvertTo-EntraGroupSid -ObjectId $grpPawAdmins.id
+$pawAdminsId  = Get-ItemPropertySafe $grpPawAdmins 'id'
+$pawAdminsSid = ConvertTo-EntraGroupSid -ObjectId $pawAdminsId
 Write-Host "  Resolved $PawAdminsGroupName SID -> $pawAdminsSid" -ForegroundColor Cyan
 
 if ($DeployPAW) {
@@ -252,6 +317,7 @@ if ($DeployPAW) {
     $tokens = @{ '{{PAW_ADMINS_ENTRA_SID}}' = $pawAdminsSid }
 
     foreach ($cat in @('SettingsCatalog', 'CompliancePolicies', 'DeviceConfiguration', 'UpdatePolicies', 'DriverUpdateProfiles')) {
+        Write-Host "-- Category: $cat --" -ForegroundColor DarkCyan
         Import-PolicyFolder -FolderPath (Join-Path $pawIm $cat) -Category $cat -TokenReplacements $tokens
     }
 }
@@ -260,6 +326,7 @@ if ($DeployWindows365) {
     Write-Host "`n=== Step 3: Importing Windows 365 v1.1 Baseline Policies ===" -ForegroundColor Cyan
     $w365Im = Join-Path $W365Root 'IntuneManagement'
     foreach ($cat in @('SettingsCatalog', 'CompliancePolicies')) {
+        Write-Host "-- Category: $cat --" -ForegroundColor DarkCyan
         Import-PolicyFolder -FolderPath (Join-Path $w365Im $cat) -Category $cat
     }
 }
@@ -268,58 +335,75 @@ if ($DeployAdminToolsScript) {
     Write-Host "`n=== Step 4: Uploading PAW Admin Tooling Platform Script ===" -ForegroundColor Cyan
     $scriptPath = Join-Path $PSScriptRoot 'Install-PAWAdminTools.ps1'
     $scriptName = 'PAW - OIB - Provision PowerShell 7 and M365 Modules - v1.0'
-    $existingScripts = Invoke-GraphJson -Method GET -Uri 'https://graph.microsoft.com/beta/deviceManagement/deviceManagementScripts'
-    if ($existingScripts.value | Where-Object { $_.displayName -eq $scriptName }) {
+    $existingScripts = Invoke-GraphGetAll -Uri 'https://graph.microsoft.com/beta/deviceManagement/deviceManagementScripts'
+    if ($existingScripts | Where-Object { (Get-ItemPropertySafe $_ 'displayName') -eq $scriptName }) {
         Write-Host "  [Skip Existing] $scriptName" -ForegroundColor DarkGray
     } elseif ($PSCmdlet.ShouldProcess($scriptName, 'Upload Intune Platform Script (SYSTEM, 64-bit)')) {
-        $b64 = [Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes((Get-Content $scriptPath -Raw)))
-        $scriptBody = @{
-            displayName           = $scriptName
-            description           = 'Installs PowerShell 7 (x64) and M365 Admin modules in AllUsers (Program Files) so standard-user PAW admins can use them under AppLocker.'
-            fileName              = 'Install-PAWAdminTools.ps1'
-            scriptContent         = $b64
-            runAsAccount          = 'system'
-            enforceSignatureCheck = $false
-            runAs32Bit            = $false
-            roleScopeTagIds       = @('0')
+        try {
+            $b64 = [Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes((Get-Content $scriptPath -Raw)))
+            $scriptBody = @{
+                displayName           = $scriptName
+                description           = 'Installs PowerShell 7 (x64) and M365 Admin modules in AllUsers (Program Files) so standard-user PAW admins can use them under AppLocker.'
+                fileName              = 'Install-PAWAdminTools.ps1'
+                scriptContent         = $b64
+                runAsAccount          = 'system'
+                enforceSignatureCheck = $false
+                runAs32Bit            = $false
+                roleScopeTagIds       = @('0')
+            }
+            $createdScript = Invoke-GraphJson -Method POST -Uri 'https://graph.microsoft.com/beta/deviceManagement/deviceManagementScripts' -Body $scriptBody
+            Write-Host "  [Uploaded] $scriptName ($(Get-ItemPropertySafe $createdScript 'id'))" -ForegroundColor Green
+        } catch {
+            $msg = "[PlatformScript] Failed '$scriptName': $($_.Exception.Message)"
+            Write-Warning "  $msg"
+            $Failures.Add($msg)
         }
-        $createdScript = Invoke-GraphJson -Method POST -Uri 'https://graph.microsoft.com/beta/deviceManagement/deviceManagementScripts' -Body $scriptBody
-        Write-Host "  [Uploaded] $scriptName ($($createdScript.id))" -ForegroundColor Green
     }
 }
 
 if ($DeployWindowsApp) {
     Write-Host "`n=== Step 5: Provisioning Windows App (Store ID 9N1F85V9T8BN) for W365 Access ===" -ForegroundColor Cyan
-    $appsResp = Invoke-GraphJson -Method GET -Uri "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps?`$filter=isof('microsoft.graph.winGetApp')"
-    $winApp = $appsResp.value | Where-Object { $_.packageIdentifier -eq '9N1F85V9T8BN' } | Select-Object -First 1
+    $existingApps = Invoke-GraphGetAll -Uri "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps?`$filter=isof('microsoft.graph.winGetApp')"
+    $winApp = $existingApps | Where-Object { (Get-ItemPropertySafe $_ 'packageIdentifier') -eq '9N1F85V9T8BN' } | Select-Object -First 1
     if ($winApp) {
-        Write-Host "  [Skip Existing] Windows App ($($winApp.id))" -ForegroundColor DarkGray
+        Write-Host "  [Skip Existing] Windows App ($(Get-ItemPropertySafe $winApp 'id'))" -ForegroundColor DarkGray
     } elseif ($PSCmdlet.ShouldProcess('Windows App (9N1F85V9T8BN)', 'Create Intune New Microsoft Store App')) {
-        $appBody = @{
-            '@odata.type'       = '#microsoft.graph.winGetApp'
-            displayName         = 'Windows App'
-            description         = 'Connects PAW administrators to their separate Windows 365 Cloud PC for day-to-day productivity.'
-            publisher           = 'Microsoft Corporation'
-            packageIdentifier   = '9N1F85V9T8BN'
-            installExperience   = @{ runAsAccount = 'system' }
-            roleScopeTagIds     = @('0')
+        try {
+            $appBody = @{
+                '@odata.type'       = '#microsoft.graph.winGetApp'
+                displayName         = 'Windows App'
+                description         = 'Connects PAW administrators to their separate Windows 365 Cloud PC for day-to-day productivity.'
+                publisher           = 'Microsoft Corporation'
+                packageIdentifier   = '9N1F85V9T8BN'
+                repositoryType      = 'microsoftStore'
+                isFeatured          = $false
+                installExperience   = @{ runAsAccount = 'system' }
+                roleScopeTagIds     = @('0')
+            }
+            $createdApp = Invoke-GraphJson -Method POST -Uri 'https://graph.microsoft.com/beta/deviceAppManagement/mobileApps' -Body $appBody
+            Write-Host "  [Created App] Windows App ($(Get-ItemPropertySafe $createdApp 'id'))" -ForegroundColor Green
+        } catch {
+            $msg = "[WindowsApp] Failed creating Windows App (9N1F85V9T8BN) via Graph: $($_.Exception.Message). You can also add 'Windows App' directly via Intune > Apps > Microsoft Store app (new)."
+            Write-Warning "  $msg"
+            $Failures.Add($msg)
         }
-        $createdApp = Invoke-GraphJson -Method POST -Uri 'https://graph.microsoft.com/beta/deviceAppManagement/mobileApps' -Body $appBody
-        Write-Host "  [Created App] Windows App ($($createdApp.id))" -ForegroundColor Green
     }
 }
 
 if ($DeployConditionalAccess) {
     Write-Host "`n=== Step 6: Creating Report-Only Conditional Access Policies ===" -ForegroundColor Cyan
     $caDir = Join-Path $PawRoot 'ConditionalAccess'
-    $existingCa = Invoke-GraphJson -Method GET -Uri 'https://graph.microsoft.com/v1.0/identity/conditionalAccess/policies'
+    $existingCa = Invoke-GraphGetAll -Uri 'https://graph.microsoft.com/v1.0/identity/conditionalAccess/policies'
     $caByName = @{}
-    foreach ($p in $existingCa.value) { $caByName[$p.displayName] = $p.id }
+    foreach ($p in $existingCa) {
+        $dn = Get-ItemPropertySafe $p 'displayName'
+        if ($dn) { $caByName[$dn] = Get-ItemPropertySafe $p 'id' }
+    }
 
     $caTokens = @{
-        '{{SG_PAW_ADMINS_ID}}'       = $grpPawAdmins.id
-        '{{SG_W365_USERS_ID}}'       = $grpW365Users.id
-        '{{SG_BREAKGLASS_ADMINS_ID}}' = $grpBreakGlass.id
+        '{{SG_PAW_ADMINS_ID}}'        = (Get-ItemPropertySafe $grpPawAdmins 'id')
+        '{{SG_W365_USERS_ID}}'        = (Get-ItemPropertySafe $grpW365Users 'id')
+        '{{SG_BREAKGLASS_ADMINS_ID}}' = (Get-ItemPropertySafe $grpBreakGlass 'id')
     }
 
     foreach ($caFile in (Get-ChildItem -Path $caDir -Filter '*.json' | Sort-Object Name)) {
@@ -333,10 +417,23 @@ if ($DeployConditionalAccess) {
             continue
         }
         if ($PSCmdlet.ShouldProcess($caObj.displayName, 'Create Conditional Access Policy (Report-Only)')) {
-            $createdCa = Invoke-GraphJson -Method POST -Uri 'https://graph.microsoft.com/v1.0/identity/conditionalAccess/policies' -Body $caObj
-            Write-Host "  [Created Report-Only CA] $($caObj.displayName) ($($createdCa.id))" -ForegroundColor Green
+            try {
+                $createdCa = Invoke-GraphJson -Method POST -Uri 'https://graph.microsoft.com/v1.0/identity/conditionalAccess/policies' -Body $caObj
+                Write-Host "  [Created Report-Only CA] $($caObj.displayName) ($(Get-ItemPropertySafe $createdCa 'id'))" -ForegroundColor Green
+            } catch {
+                $msg = "[ConditionalAccess] Failed '$($caObj.displayName)': $($_.Exception.Message)"
+                Write-Warning "  $msg"
+                $Failures.Add($msg)
+            }
         }
     }
 }
 
-Write-Host "`nDeployment run complete. Review imported policies and Pilot assignments in Intune before moving to Enforced." -ForegroundColor Cyan
+if ($Failures.Count -gt 0) {
+    Write-Host "`nCompleted with $($Failures.Count) warning(s):" -ForegroundColor Yellow
+    foreach ($f in $Failures) {
+        Write-Host "  - $f" -ForegroundColor Yellow
+    }
+} else {
+    Write-Host "`nDeployment run complete with 0 errors. Review imported policies and Pilot assignments in Intune before moving to Enforced." -ForegroundColor Cyan
+}
