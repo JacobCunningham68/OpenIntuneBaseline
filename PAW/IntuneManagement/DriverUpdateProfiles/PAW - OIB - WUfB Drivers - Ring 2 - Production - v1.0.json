@@ -1,0 +1,41 @@
+{
+  "@odata.context": "https://graph.microsoft.com/beta/$metadata#deviceManagement/windowsDriverUpdateProfiles(assignments())/$entity",
+  "@odata.type": "#microsoft.graph.windowsDriverUpdateProfile",
+  "@odata.id": "deviceManagement/windowsDriverUpdateProfiles('4f2b4047-66ca-5278-9429-0b978b3fcd1e')",
+  "@odata.editLink": "deviceManagement/windowsDriverUpdateProfiles('4f2b4047-66ca-5278-9429-0b978b3fcd1e')",
+  "id": "4f2b4047-66ca-5278-9429-0b978b3fcd1e",
+  "displayName": "PAW - OIB - WUfB Drivers - Ring 2 - Production - v1.0",
+  "description": "OIBID:1B3B3AF9-4A77-59E3-8160-3034720397B2",
+  "approvalType@odata.type": "#microsoft.graph.driverUpdateProfileApprovalType",
+  "approvalType": "automatic",
+  "deviceReporting": null,
+  "newUpdates": 0,
+  "deploymentDeferralInDays": 10,
+  "createdDateTime@odata.type": "#DateTimeOffset",
+  "createdDateTime": "2026-12-02T09:00:00.0000000Z",
+  "lastModifiedDateTime@odata.type": "#DateTimeOffset",
+  "lastModifiedDateTime": "2026-12-02T09:00:00.0000000Z",
+  "roleScopeTagIds@odata.type": "#Collection(String)",
+  "roleScopeTagIds": [
+    "0"
+  ],
+  "inventorySyncStatus": null,
+  "assignments@odata.context": "https://graph.microsoft.com/beta/$metadata#deviceManagement/windowsDriverUpdateProfiles('4f2b4047-66ca-5278-9429-0b978b3fcd1e')/assignments",
+  "assignments@odata.associationLink": "https://graph.microsoft.com/beta/deviceManagement/windowsDriverUpdateProfiles('4f2b4047-66ca-5278-9429-0b978b3fcd1e')/assignments/$ref",
+  "assignments@odata.navigationLink": "https://graph.microsoft.com/beta/deviceManagement/windowsDriverUpdateProfiles('4f2b4047-66ca-5278-9429-0b978b3fcd1e')/assignments",
+  "assignments": [],
+  "driverInventories@odata.associationLink": "https://graph.microsoft.com/beta/deviceManagement/windowsDriverUpdateProfiles('4f2b4047-66ca-5278-9429-0b978b3fcd1e')/driverInventories/$ref",
+  "driverInventories@odata.navigationLink": "https://graph.microsoft.com/beta/deviceManagement/windowsDriverUpdateProfiles('4f2b4047-66ca-5278-9429-0b978b3fcd1e')/driverInventories",
+  "#microsoft.graph.assign": {
+    "title": "microsoft.graph.assign",
+    "target": "https://graph.microsoft.com/beta/deviceManagement/windowsDriverUpdateProfiles('4f2b4047-66ca-5278-9429-0b978b3fcd1e')/microsoft.graph.assign"
+  },
+  "#microsoft.graph.executeAction": {
+    "title": "microsoft.graph.executeAction",
+    "target": "https://graph.microsoft.com/beta/deviceManagement/windowsDriverUpdateProfiles('4f2b4047-66ca-5278-9429-0b978b3fcd1e')/microsoft.graph.executeAction"
+  },
+  "#microsoft.graph.syncInventory": {
+    "title": "microsoft.graph.syncInventory",
+    "target": "https://graph.microsoft.com/beta/deviceManagement/windowsDriverUpdateProfiles('4f2b4047-66ca-5278-9429-0b978b3fcd1e')/microsoft.graph.syncInventory"
+  }
+}

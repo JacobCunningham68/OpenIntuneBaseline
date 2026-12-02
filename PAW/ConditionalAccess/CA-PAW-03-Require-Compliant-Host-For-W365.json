@@ -1,0 +1,39 @@
+{
+  "displayName": "CA - PAW - 03 - Require Compliant Host for Windows 365 Cloud PC Access",
+  "state": "enabledForReportingButNotEnforced",
+  "conditions": {
+    "userRiskLevels": [],
+    "signInRiskLevels": [],
+    "clientAppTypes": [
+      "all"
+    ],
+    "applications": {
+      "includeApplications": [
+        "0af06dc6-e4b5-4f28-818e-e78e62d137a5",
+        "9cdead84-a844-4324-93f2-b2e6bb768d07"
+      ],
+      "excludeApplications": []
+    },
+    "users": {
+      "includeUsers": [],
+      "excludeUsers": [],
+      "includeGroups": [
+        "{{SG_W365_USERS_ID}}"
+      ],
+      "excludeGroups": [
+        "{{SG_BREAKGLASS_ADMINS_ID}}"
+      ],
+      "includeRoles": [],
+      "excludeRoles": []
+    }
+  },
+  "grantControls": {
+    "operator": "AND",
+    "builtInControls": [
+      "mfa",
+      "compliantDevice"
+    ],
+    "customAuthenticationFactors": [],
+    "termsOfUse": []
+  }
+}

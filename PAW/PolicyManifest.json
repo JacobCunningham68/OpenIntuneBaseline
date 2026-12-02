@@ -1,0 +1,1232 @@
+{
+  "manifestVersion": "1.0",
+  "oibVersion": "v1.0",
+  "platform": "PAW",
+  "generatedDate": "2026-12-02",
+  "policies": [
+    {
+      "oibId": "CB1F3F4C-6712-58F3-8693-DFF0D8557754",
+      "name": "PAW - OIB - CP - Defender - U - Machine Risk Score - v1.0",
+      "platform": "PAW",
+      "policyType": "CompliancePolicies",
+      "scope": "User",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "MDE",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "C85C0B2F-65EA-5712-B05C-271C9AA5FB88",
+      "name": "PAW - OIB - CP - Defender - U - Real-Time Protection - v1.0",
+      "platform": "PAW",
+      "policyType": "CompliancePolicies",
+      "scope": "User",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "3E353DB1-C119-5A3B-ADB3-0584774269EE",
+      "name": "PAW - OIB - CP - Defender - U - Security Intelligence - v1.0",
+      "platform": "PAW",
+      "policyType": "CompliancePolicies",
+      "scope": "User",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "13ABAB2D-CCEE-5929-8063-3B5D7EED7A91",
+      "name": "PAW - OIB - CP - Device Health - U - BitLocker - v1.0",
+      "platform": "PAW",
+      "policyType": "CompliancePolicies",
+      "scope": "User",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "D0DE8BA0-904C-59BC-87B3-FCC73B99A8B4",
+      "name": "PAW - OIB - CP - Device Health - U - Code Integrity - v1.0",
+      "platform": "PAW",
+      "policyType": "CompliancePolicies",
+      "scope": "User",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "5688D07C-B5A3-54A6-9C34-CED71B38EF5F",
+      "name": "PAW - OIB - CP - Device Health - U - SecureBoot - v1.0",
+      "platform": "PAW",
+      "policyType": "CompliancePolicies",
+      "scope": "User",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "EFA8CE52-B805-570E-A72E-5371DA65997D",
+      "name": "PAW - OIB - CP - Device Security - U - Antispyware - v1.0",
+      "platform": "PAW",
+      "policyType": "CompliancePolicies",
+      "scope": "User",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "3E87EC9F-C902-5928-A1A7-FE51F7414D47",
+      "name": "PAW - OIB - CP - Device Security - U - Antivirus - v1.0",
+      "platform": "PAW",
+      "policyType": "CompliancePolicies",
+      "scope": "User",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "F16DC79F-7FCB-5F21-BD25-78E353D12992",
+      "name": "PAW - OIB - CP - Device Security - U - Firewall - v1.0",
+      "platform": "PAW",
+      "policyType": "CompliancePolicies",
+      "scope": "User",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "EFC7A675-A3D4-56B0-AC04-AA51D406ECD7",
+      "name": "PAW - OIB - CP - Device Security - U - TPM - v1.0",
+      "platform": "PAW",
+      "policyType": "CompliancePolicies",
+      "scope": "User",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "00B0C2D5-17A4-5F77-A980-402432E0F224",
+      "name": "PAW - OIB - DC - Application Control - D - AppLocker (Audit Mode) - v1.0",
+      "platform": "PAW",
+      "policyType": "DeviceConfiguration",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "Enterprise",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "26ECF079-82EA-5018-868F-92DACA383B0B",
+      "name": "PAW - OIB - DC - Application Control - D - AppLocker (Enforced) - v1.0",
+      "platform": "PAW",
+      "policyType": "DeviceConfiguration",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "Enterprise",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "E50E0DF0-B73B-5E15-8FA4-093B71C3CBAB",
+      "name": "PAW - OIB - TP - Health Monitoring - D - Endpoint Analytics - v1.0",
+      "platform": "PAW",
+      "policyType": "DeviceConfiguration",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "99F3D3D1-557C-5B98-8116-152DAF683D7F",
+      "name": "PAW - OIB - WUfB Drivers - Ring 1 - Pilot - v1.0",
+      "platform": "PAW",
+      "policyType": "DriverUpdateProfiles",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "1B3B3AF9-4A77-59E3-8160-3034720397B2",
+      "name": "PAW - OIB - WUfB Drivers - Ring 2 - Production - v1.0",
+      "platform": "PAW",
+      "policyType": "DriverUpdateProfiles",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "8813E61F-98FA-5EA6-BC12-45746C95DB09",
+      "name": "PAW - OIB - ES - Attack Surface Reduction - D - ASR Rules (Audit Mode) - v1.0",
+      "platform": "PAW",
+      "policyType": "EndpointSecurity",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "34E9880A-CF16-5101-9C99-F0E80A7051FC",
+      "name": "PAW - OIB - ES - Attack Surface Reduction - D - ASR Rules (Enforced) - v1.0",
+      "platform": "PAW",
+      "policyType": "EndpointSecurity",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "7429D175-6899-5529-8757-5023721312C4",
+      "name": "PAW - OIB - ES - Defender Antivirus - D - AV Configuration - v1.0",
+      "platform": "PAW",
+      "policyType": "EndpointSecurity",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "C12C88B2-A9E0-540D-A10A-ACB166B8BDCF",
+      "name": "PAW - OIB - ES - Defender Antivirus - D - Security Experience - v1.0",
+      "platform": "PAW",
+      "policyType": "EndpointSecurity",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "MDE",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "22F9D053-26FC-5608-A54E-457C9F361531",
+      "name": "PAW - OIB - ES - Defender Antivirus Updates - Ring 1 - Pilot - v1.0",
+      "platform": "PAW",
+      "policyType": "EndpointSecurity",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "32805F6A-62C8-51E7-AB15-E2483634B612",
+      "name": "PAW - OIB - ES - Defender Antivirus Updates - Ring 2 - Production - v1.0",
+      "platform": "PAW",
+      "policyType": "EndpointSecurity",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "A6705AFD-ADE8-5075-8EB4-C906EF53209C",
+      "name": "PAW - OIB - ES - Encryption - D - BitLocker (OS Disk) - v1.0",
+      "platform": "PAW",
+      "policyType": "EndpointSecurity",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "F4616C68-36C1-5583-808F-25E1567E91CC",
+      "name": "PAW - OIB - ES - Local Group Membership - D - Local Administrators - v1.0",
+      "platform": "PAW",
+      "policyType": "EndpointSecurity",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "370FE606-153A-584C-ACEC-ED8E4D0F0FC8",
+      "name": "PAW - OIB - ES - Windows Firewall - D - Firewall Configuration - v1.0",
+      "platform": "PAW",
+      "policyType": "EndpointSecurity",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "EA3CA2FF-87F3-5971-8BF3-6AAA1CAF745B",
+      "name": "PAW - OIB - ES - Windows Firewall - D - Security Rules - v1.0",
+      "platform": "PAW",
+      "policyType": "EndpointSecurity",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "4B5A25F0-B18B-5E6E-A08D-3207CD30F553",
+      "name": "PAW - OIB - ES - Windows Hello for Business - D - WHfB Configuration - v1.0",
+      "platform": "PAW",
+      "policyType": "EndpointSecurity",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "F5B47F50-2777-5557-AD20-772D3C1472CF",
+      "name": "PAW - OIB - ES - Windows LAPS - D - LAPS Configuration - v1.0",
+      "platform": "PAW",
+      "policyType": "EndpointSecurity",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "4300ECF5-5B0D-53BE-A811-F21EA0B83649",
+      "name": "PAW - OIB - SC - Credential Management - D - Phishing-Resistant Auth - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "C74BF4D0-5A98-5D96-BAC7-3EE0C5190462",
+      "name": "PAW - OIB - SC - Defender Antivirus - D - Additional Configuration - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "MDE",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "FBE4E708-1933-5DB3-A14A-AB3DFE200972",
+      "name": "PAW - OIB - SC - Device Security - D - Administrator Protection - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "3BAA92A1-DD36-5332-A96F-4007A4AB62FD",
+      "name": "PAW - OIB - SC - Device Security - D - Audit and Event Logging - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "EE69503A-8849-5DF2-B917-8F03F68B10EA",
+      "name": "PAW - OIB - SC - Device Security - D - Config Refresh - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "B906CEB6-4DA8-5E37-A15B-5781BE13A047",
+      "name": "PAW - OIB - SC - Device Security - D - Device Guard, Credential Guard and HVCI - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "Enterprise",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "2889F1BA-AC05-568E-BA71-53C0A1E7561C",
+      "name": "PAW - OIB - SC - Device Security - D - Enhanced Phishing Protection - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "825AC83C-9186-53DE-889C-22DCED1E053A",
+      "name": "PAW - OIB - SC - Device Security - D - Local Security Policies - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "CAE1E8DC-A75B-5B61-896B-E095C2B58856",
+      "name": "PAW - OIB - SC - Device Security - D - Location and Privacy - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "867C2829-01BC-5E07-ABF2-EEE78D024A47",
+      "name": "PAW - OIB - SC - Device Security - D - Login and Lock Screen - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "FB1E190E-6D98-5939-887F-F78CAB613959",
+      "name": "PAW - OIB - SC - Device Security - D - Power and Device Lock - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "CB5D0E11-77A6-5D8F-B617-16957FC83C30",
+      "name": "PAW - OIB - SC - Device Security - D - Printing - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "ADEAF04F-971E-58F2-85B4-59FFED692E82",
+      "name": "PAW - OIB - SC - Device Security - D - Remote Desktop Services and RPC - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "9C98FB40-7093-5BB4-BC59-9B8E77AC05EF",
+      "name": "PAW - OIB - SC - Device Security - D - Removable Storage - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "5FCEC802-54E4-5A42-B4CD-A583D586FC66",
+      "name": "PAW - OIB - SC - Device Security - D - Script File Associations - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "2124F303-140A-5CED-8BAA-98EAB284ADE9",
+      "name": "PAW - OIB - SC - Device Security - D - Security Hardening - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "30876C06-9016-5B11-A009-050F5D7249B1",
+      "name": "PAW - OIB - SC - Device Security - D - Timezone - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "A52D5977-DD23-5A25-A06F-791F48F643F7",
+      "name": "PAW - OIB - SC - Device Security - D - User Rights - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "3FF47AED-17EC-5882-A698-B3F99AE59EE9",
+      "name": "PAW - OIB - SC - Device Security - D - Windows Package Manager - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "6813E869-EF5D-5DC7-A578-315B830B4752",
+      "name": "PAW - OIB - SC - Device Security - D - Windows Sandbox - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "502A61D9-B4FA-58C4-8C02-65EB60E733FB",
+      "name": "PAW - OIB - SC - Device Security - D - Windows Subsystem for Linux - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "6C344585-1A72-524C-B22A-3167FC19D0F6",
+      "name": "PAW - OIB - SC - Internet Explorer (Legacy) - D - Security - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "C574AFB6-1DB0-5A6B-9A1B-E31FB6248836",
+      "name": "PAW - OIB - SC - Microsoft Accounts - D - Configuration - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "652980A9-E354-557B-95D1-1CC1A577F9FA",
+      "name": "PAW - OIB - SC - Microsoft Edge - D - Extensions - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "11BB5A63-02C7-55A0-8C34-03527B19F5BD",
+      "name": "PAW - OIB - SC - Microsoft Edge - D - PAW Portal Allowlist and UX - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "5A86DB2D-27F2-5367-BD66-4E0D200F5F85",
+      "name": "PAW - OIB - SC - Microsoft Edge - D - Password Management - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "811880EE-58F5-5F93-9C5B-5EBBC305420E",
+      "name": "PAW - OIB - SC - Microsoft Edge - D - Profiles, Sign-In and Sync - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "51DBA37F-346C-5105-862E-9973D9A6E9A2",
+      "name": "PAW - OIB - SC - Microsoft Edge - D - Security - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "29BEC3A2-5FA9-5A07-BB52-7060E82E81C5",
+      "name": "PAW - OIB - SC - Microsoft Edge - D - Updates - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "FADB9AB9-47B5-5446-B2A9-6E8D1DB47C66",
+      "name": "PAW - OIB - SC - Microsoft Store - D - Configuration - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "9D562154-C81A-5D67-943E-9ACC026E4FEA",
+      "name": "PAW - OIB - SC - Microsoft Store - U - Configuration - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "User",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "01A1E885-4CC0-5688-82F4-E779C8976169",
+      "name": "PAW - OIB - SC - Network Security - D - Disable NTLM - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "4D2FF62B-8615-57D4-AAE7-9AA47B0D8458",
+      "name": "PAW - OIB - SC - Windows Apps - D - In-Box App Removal - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "40EF2805-16B0-5C2D-9430-01559C5D1223",
+      "name": "PAW - OIB - SC - Windows Update for Business - D - Delivery Optimisation - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "AEF244C9-DE2B-5648-A12F-25045CD66FDE",
+      "name": "PAW - OIB - SC - Windows Update for Business - D - Reports and Telemetry - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "E0C30410-1061-511C-9A06-305E34751703",
+      "name": "PAW - OIB - SC - Windows User Experience - D - Automatic Restart Sign-On - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "4E448B75-7834-5988-8EC1-E1DD3A1338B6",
+      "name": "PAW - OIB - SC - Windows User Experience - D - Feature Configuration - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "89AB57DB-CB58-5239-9ADF-8AAEF216A1C4",
+      "name": "PAW - OIB - SC - Windows User Experience - D - Settings Sync - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "82BC748C-5C86-5AD3-B594-C650BDDEAE35",
+      "name": "PAW - OIB - SC - Windows User Experience - U - Copilot - v1.0",
+      "platform": "PAW",
+      "policyType": "SettingsCatalog",
+      "scope": "User",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "3D3434D8-7A27-5F64-A548-43205F5EFA6A",
+      "name": "PAW - OIB - WUfB - Ring 1 - Pilot - v1.0",
+      "platform": "PAW",
+      "policyType": "UpdatePolicies",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "C00E728F-2E29-5EB1-A82B-BCEF140E237B",
+      "name": "PAW - OIB - WUfB - Ring 2 - Production - v1.0",
+      "platform": "PAW",
+      "policyType": "UpdatePolicies",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "PAW",
+        "M365-Admin"
+      ],
+      "previousVersions": []
+    }
+  ]
+}

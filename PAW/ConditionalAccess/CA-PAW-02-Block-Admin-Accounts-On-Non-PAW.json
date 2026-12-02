@@ -1,0 +1,43 @@
+{
+  "displayName": "CA - PAW - 02 - Block Cloud Admin Sign-In on Non-PAW Endpoints",
+  "state": "enabledForReportingButNotEnforced",
+  "conditions": {
+    "userRiskLevels": [],
+    "signInRiskLevels": [],
+    "clientAppTypes": [
+      "all"
+    ],
+    "applications": {
+      "includeApplications": [
+        "All"
+      ],
+      "excludeApplications": []
+    },
+    "users": {
+      "includeUsers": [],
+      "excludeUsers": [],
+      "includeGroups": [
+        "{{SG_PAW_ADMINS_ID}}"
+      ],
+      "excludeGroups": [
+        "{{SG_BREAKGLASS_ADMINS_ID}}"
+      ],
+      "includeRoles": [],
+      "excludeRoles": []
+    },
+    "devices": {
+      "deviceFilter": {
+        "mode": "exclude",
+        "rule": "device.enrollmentProfileName -eq \"PAW\" -or device.deviceCategory -eq \"PAW\""
+      }
+    }
+  },
+  "grantControls": {
+    "operator": "OR",
+    "builtInControls": [
+      "block"
+    ],
+    "customAuthenticationFactors": [],
+    "termsOfUse": []
+  }
+}

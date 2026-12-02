@@ -1,0 +1,65 @@
+{
+  "@odata.context": "https://graph.microsoft.com/beta/$metadata#deviceManagement/deviceConfigurations(assignments())/$entity",
+  "@odata.type": "#microsoft.graph.windows10CustomConfiguration",
+  "@odata.id": "deviceManagement/deviceConfigurations('4ed2ce0e-a9c5-5618-b4ab-76bc622f4ee1')",
+  "@odata.editLink": "deviceManagement/deviceConfigurations('4ed2ce0e-a9c5-5618-b4ab-76bc622f4ee1')/microsoft.graph.windows10CustomConfiguration",
+  "id": "4ed2ce0e-a9c5-5618-b4ab-76bc622f4ee1",
+  "createdDateTime@odata.type": "#DateTimeOffset",
+  "createdDateTime": "2026-12-02T09:00:00.0000000Z",
+  "lastModifiedDateTime@odata.type": "#DateTimeOffset",
+  "lastModifiedDateTime": "2026-12-02T09:00:00.0000000Z",
+  "roleScopeTagIds@odata.type": "#Collection(String)",
+  "roleScopeTagIds": [
+    "0"
+  ],
+  "supportsScopeTags": true,
+  "deviceManagementApplicabilityRuleOsEdition": null,
+  "deviceManagementApplicabilityRuleOsVersion": null,
+  "deviceManagementApplicabilityRuleDeviceMode": null,
+  "description": "DO NOT ASSIGN BOTH AUDIT AND ENFORCED APPLOCKER PROFILES TO THE SAME DEVICE. Ensure Install-PAWAdminTools.ps1 has installed M365 PowerShell modules into Program Files.\nOIBID:26ECF079-82EA-5018-868F-92DACA383B0B",
+  "displayName": "PAW - OIB - DC - Application Control - D - AppLocker (Enforced) - v1.0",
+  "version": 1,
+  "omaSettings@odata.type": "#Collection(microsoft.graph.omaSetting)",
+  "omaSettings": [
+    {
+      "@odata.type": "#microsoft.graph.omaSettingString",
+      "displayName": "PAW AppLocker EXE Rules (Enforced)",
+      "description": "Restricts EXE execution to Windows and Program Files; blocks user-writable paths.",
+      "omaUri": "./Vendor/MSFT/AppLocker/ApplicationLaunchRestrictions/PAW_OIB_v1/EXE/Policy",
+      "value": "<RuleCollection Type=\"Exe\" EnforcementMode=\"Enabled\"><FilePathRule Id=\"921cc481-6e17-4653-8f75-050b80acca20\" Name=\"Allow Program Files (OS &amp; PS7)\" Description=\"Allows standard-user PAW admins to execute binaries installed in Program Files (including PowerShell 7).\" UserOrGroupSid=\"S-1-1-0\" Action=\"Allow\"><Conditions><FilePathCondition Path=\"%PROGRAMFILES%\\*\"/></Conditions></FilePathRule><FilePathRule Id=\"a61c8b2c-a319-4cd0-9690-d2177cad7b51\" Name=\"Allow Windows Directory\" Description=\"Allows execution of OS binaries in %WINDIR% while writable user/temp subdirectories are restricted.\" UserOrGroupSid=\"S-1-1-0\" Action=\"Allow\"><Conditions><FilePathCondition Path=\"%WINDIR%\\*\"/></Conditions><Exceptions><FilePathCondition Path=\"%SYSTEM32%\\Tasks\\*\"/><FilePathCondition Path=\"%WINDIR%\\Tasks\\*\"/><FilePathCondition Path=\"%WINDIR%\\Temp\\*\"/><FilePathCondition Path=\"%WINDIR%\\Tracing\\*\"/></Exceptions></FilePathRule><FilePathRule Id=\"fd686d83-a829-4351-8ff4-27c7de5755d2\" Name=\"Allow Local Administrators &amp; SYSTEM\" Description=\"Allows Intune Management Extension, Windows Update, and LAPS break-glass admin.\" UserOrGroupSid=\"S-1-5-32-544\" Action=\"Allow\"><Conditions><FilePathCondition Path=\"*\"/></Conditions></FilePathRule></RuleCollection>"
+    },
+    {
+      "@odata.type": "#microsoft.graph.omaSettingString",
+      "displayName": "PAW AppLocker MSI Rules (Enforced)",
+      "description": "Restricts MSI execution to SYSTEM/Admin and Windows Installer cache.",
+      "omaUri": "./Vendor/MSFT/AppLocker/ApplicationLaunchRestrictions/PAW_OIB_v1/MSI/Policy",
+      "value": "<RuleCollection Type=\"Msi\" EnforcementMode=\"Enabled\"><FilePathRule Id=\"5b290184-345a-4453-b184-45305f6d9a54\" Name=\"Allow Windows Installer Cache\" Description=\"Allows signed/cached Windows Installer packages.\" UserOrGroupSid=\"S-1-1-0\" Action=\"Allow\"><Conditions><FilePathCondition Path=\"%WINDIR%\\Installer\\*\"/></Conditions></FilePathRule><FilePathRule Id=\"64ad46ff-0d71-4fa0-a30b-3f3d30c5433d\" Name=\"Allow Local Administrators &amp; SYSTEM MSI\" Description=\"Allows Intune/SYSTEM MSI deployments.\" UserOrGroupSid=\"S-1-5-32-544\" Action=\"Allow\"><Conditions><FilePathCondition Path=\"*\"/></Conditions></FilePathRule></RuleCollection>"
+    },
+    {
+      "@odata.type": "#microsoft.graph.omaSettingString",
+      "displayName": "PAW AppLocker Script Rules (Enforced)",
+      "description": "Restricts PowerShell/Script execution to Program Files, Windows, and Microsoft-signed scripts.",
+      "omaUri": "./Vendor/MSFT/AppLocker/ApplicationLaunchRestrictions/PAW_OIB_v1/Script/Policy",
+      "value": "<RuleCollection Type=\"Script\" EnforcementMode=\"Enabled\"><FilePathRule Id=\"06dce67b-934c-454f-a263-2515c8796a5d\" Name=\"Allow Program Files PowerShell Modules &amp; Scripts\" Description=\"Allows M365 Admin PowerShell modules pre-installed into Program Files (AllUsers scope).\" UserOrGroupSid=\"S-1-1-0\" Action=\"Allow\"><Conditions><FilePathCondition Path=\"%PROGRAMFILES%\\*\"/></Conditions></FilePathRule><FilePathRule Id=\"9428c672-5fc3-47f4-808a-a0011f36dd2c\" Name=\"Allow Windows System Scripts\" Description=\"Allows OS scripts excluding user-writable %WINDIR% folders.\" UserOrGroupSid=\"S-1-1-0\" Action=\"Allow\"><Conditions><FilePathCondition Path=\"%WINDIR%\\*\"/></Conditions><Exceptions><FilePathCondition Path=\"%SYSTEM32%\\Tasks\\*\"/><FilePathCondition Path=\"%WINDIR%\\Tasks\\*\"/><FilePathCondition Path=\"%WINDIR%\\Temp\\*\"/></Exceptions></FilePathRule><FilePublisherRule Id=\"3b7e2f10-81a4-49d2-9c55-6f82a1094e11\" Name=\"Allow Microsoft-Signed Scripts\" Description=\"Allows Microsoft Corporation digitally signed PowerShell scripts and dynamic admin session modules.\" UserOrGroupSid=\"S-1-1-0\" Action=\"Allow\"><Conditions><FilePublisherCondition PublisherName=\"O=MICROSOFT CORPORATION, L=REDMOND, S=WASHINGTON, C=US\" ProductName=\"*\" BinaryName=\"*\"><BinaryVersionRange LowSection=\"*\" HighSection=\"*\"/></FilePublisherCondition></Conditions></FilePublisherRule><FilePathRule Id=\"ed97d0cb-15ff-430f-b82c-8d7832957725\" Name=\"Allow Local Administrators &amp; SYSTEM Scripts\" Description=\"Allows Intune Platform Scripts and Remediation scripts running as SYSTEM.\" UserOrGroupSid=\"S-1-5-32-544\" Action=\"Allow\"><Conditions><FilePathCondition Path=\"*\"/></Conditions></FilePathRule></RuleCollection>"
+    },
+    {
+      "@odata.type": "#microsoft.graph.omaSettingString",
+      "displayName": "PAW AppLocker Packaged App Rules (Enforced)",
+      "description": "Permits signed MSIX/Appx apps (including Windows App for W365 and Company Portal).",
+      "omaUri": "./Vendor/MSFT/AppLocker/ApplicationLaunchRestrictions/PAW_OIB_v1/StoreApps/Policy",
+      "value": "<RuleCollection Type=\"Appx\" EnforcementMode=\"Enabled\"><FilePublisherRule Id=\"a9e18c21-ff8f-43cf-b9fc-db40eed693ba\" Name=\"Allow Signed Packaged Apps (Windows App &amp; Inbox)\" Description=\"Allows signed MSIX/Appx apps (Windows App for W365, Company Portal, Windows shell) while Store user installs are blocked.\" UserOrGroupSid=\"S-1-1-0\" Action=\"Allow\"><Conditions><FilePublisherCondition PublisherName=\"*\" ProductName=\"*\" BinaryName=\"*\"><BinaryVersionRange LowSection=\"0.0.0.0\" HighSection=\"*\"/></FilePublisherCondition></Conditions></FilePublisherRule></RuleCollection>"
+    }
+  ],
+  "assignments@odata.context": "https://graph.microsoft.com/beta/$metadata#deviceManagement/deviceConfigurations('4ed2ce0e-a9c5-5618-b4ab-76bc622f4ee1')/microsoft.graph.windows10CustomConfiguration/assignments",
+  "assignments@odata.associationLink": "https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations('4ed2ce0e-a9c5-5618-b4ab-76bc622f4ee1')/microsoft.graph.windows10CustomConfiguration/assignments/$ref",
+  "assignments@odata.navigationLink": "https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations('4ed2ce0e-a9c5-5618-b4ab-76bc622f4ee1')/microsoft.graph.windows10CustomConfiguration/assignments",
+  "assignments": [],
+  "#microsoft.graph.assign": {
+    "title": "microsoft.graph.assign",
+    "target": "https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations('4ed2ce0e-a9c5-5618-b4ab-76bc622f4ee1')/microsoft.graph.deviceConfiguration/microsoft.graph.assign"
+  },
+  "#microsoft.graph.getOmaSettingPlainTextValue": {
+    "title": "microsoft.graph.getOmaSettingPlainTextValue",
+    "target": "https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations('4ed2ce0e-a9c5-5618-b4ab-76bc622f4ee1')/microsoft.graph.deviceConfiguration/microsoft.graph.getOmaSettingPlainTextValue"
+  }
+}

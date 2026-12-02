@@ -18,7 +18,7 @@
     'Validate' (default), 'WhatIf', or 'Update'.
 
 .PARAMETER Platform
-    'Android', 'BYOD', 'iOS', 'MacOS', 'Windows', 'Windows365', or 'All' (default).
+    'Android', 'BYOD', 'iOS', 'MacOS', 'PAW', 'Windows', 'Windows365', or 'All' (default).
 
 .PARAMETER OibVersion
     OIB version string for the current release, e.g. '4.0'.
@@ -38,7 +38,7 @@ param(
     [ValidateSet('Validate', 'WhatIf', 'Update')]
     [string]$Mode = 'Validate',
 
-    [ValidateSet('Android', 'BYOD', 'iOS', 'MacOS', 'Windows', 'Windows365', 'All')]
+    [ValidateSet('Android', 'BYOD', 'iOS', 'MacOS', 'PAW', 'Windows', 'Windows365', 'All')]
     [string]$Platform = 'All',
 
     [string]$OibVersion
@@ -68,6 +68,7 @@ $PlatformFolderMap = [ordered]@{
     BYOD       = 'BYOD'
     iOS        = 'IOS'
     MacOS      = 'MACOS'
+    PAW        = 'PAW'
     Windows    = 'WINDOWS'
     Windows365 = 'WINDOWS365'
 }
@@ -107,7 +108,7 @@ function Get-PolicyTypeFromName ([string]$PolicyName, [string]$FolderType) {
 
 function Get-PlatformFromName ([string]$PolicyName, [string]$FolderPlatform) {
     # BYOD policies are prefixed with their target OS (e.g. "Android - OIB -", "iOS - OIB -")
-    if ($PolicyName -match '^(Android|iOS|MacOS|Windows)\s+-\s+OIB\s+-') { return $Matches[1] }
+    if ($PolicyName -match '^(Android|iOS|MacOS|PAW|Windows)\s+-\s+OIB\s+-') { return $Matches[1] }
     return $FolderPlatform
 }
 

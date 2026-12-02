@@ -1,0 +1,59 @@
+{
+  "@odata.context": "https://graph.microsoft.com/beta/$metadata#deviceManagement/deviceConfigurations(assignments())/$entity",
+  "@odata.type": "#microsoft.graph.windowsHealthMonitoringConfiguration",
+  "@odata.id": "deviceManagement/deviceConfigurations('618b4347-79dc-50f1-8038-09361b1aa836')",
+  "@odata.editLink": "deviceManagement/deviceConfigurations('618b4347-79dc-50f1-8038-09361b1aa836')/microsoft.graph.windowsHealthMonitoringConfiguration",
+  "id": "618b4347-79dc-50f1-8038-09361b1aa836",
+  "lastModifiedDateTime@odata.type": "#DateTimeOffset",
+  "lastModifiedDateTime": "2026-12-02T09:00:00.0000000Z",
+  "roleScopeTagIds@odata.type": "#Collection(String)",
+  "roleScopeTagIds": [
+    "0"
+  ],
+  "supportsScopeTags": true,
+  "deviceManagementApplicabilityRuleOsEdition": null,
+  "deviceManagementApplicabilityRuleOsVersion": null,
+  "deviceManagementApplicabilityRuleDeviceMode": null,
+  "createdDateTime@odata.type": "#DateTimeOffset",
+  "createdDateTime": "2026-12-02T09:00:00.0000000Z",
+  "description": "OIBID:E50E0DF0-B73B-5E15-8FA4-093B71C3CBAB",
+  "displayName": "PAW - OIB - TP - Health Monitoring - D - Endpoint Analytics - v1.0",
+  "version": 1,
+  "allowDeviceHealthMonitoring@odata.type": "#microsoft.graph.enablement",
+  "allowDeviceHealthMonitoring": "enabled",
+  "configDeviceHealthMonitoringScope@odata.type": "#microsoft.graph.windowsHealthMonitoringScope",
+  "configDeviceHealthMonitoringScope": "bootPerformance",
+  "configDeviceHealthMonitoringCustomScope": null,
+  "assignments@odata.context": "https://graph.microsoft.com/beta/$metadata#deviceManagement/deviceConfigurations('618b4347-79dc-50f1-8038-09361b1aa836')/microsoft.graph.windowsHealthMonitoringConfiguration/assignments",
+  "assignments@odata.associationLink": "https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations('618b4347-79dc-50f1-8038-09361b1aa836')/microsoft.graph.windowsHealthMonitoringConfiguration/assignments/$ref",
+  "assignments@odata.navigationLink": "https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations('618b4347-79dc-50f1-8038-09361b1aa836')/microsoft.graph.windowsHealthMonitoringConfiguration/assignments",
+  "deviceSettingStateSummaries@odata.associationLink": "https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations('618b4347-79dc-50f1-8038-09361b1aa836')/microsoft.graph.windowsHealthMonitoringConfiguration/deviceSettingStateSummaries/$ref",
+  "deviceSettingStateSummaries@odata.navigationLink": "https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations('618b4347-79dc-50f1-8038-09361b1aa836')/microsoft.graph.windowsHealthMonitoringConfiguration/deviceSettingStateSummaries",
+  "deviceStatuses@odata.associationLink": "https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations('618b4347-79dc-50f1-8038-09361b1aa836')/microsoft.graph.windowsHealthMonitoringConfiguration/deviceStatuses/$ref",
+  "deviceStatuses@odata.navigationLink": "https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations('618b4347-79dc-50f1-8038-09361b1aa836')/microsoft.graph.windowsHealthMonitoringConfiguration/deviceStatuses",
+  "deviceStatusOverview@odata.associationLink": "https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations('618b4347-79dc-50f1-8038-09361b1aa836')/microsoft.graph.windowsHealthMonitoringConfiguration/deviceStatusOverview/$ref",
+  "deviceStatusOverview@odata.navigationLink": "https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations('618b4347-79dc-50f1-8038-09361b1aa836')/microsoft.graph.windowsHealthMonitoringConfiguration/deviceStatusOverview",
+  "groupAssignments@odata.associationLink": "https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations('618b4347-79dc-50f1-8038-09361b1aa836')/microsoft.graph.windowsHealthMonitoringConfiguration/groupAssignments/$ref",
+  "groupAssignments@odata.navigationLink": "https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations('618b4347-79dc-50f1-8038-09361b1aa836')/microsoft.graph.windowsHealthMonitoringConfiguration/groupAssignments",
+  "userStatuses@odata.associationLink": "https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations('618b4347-79dc-50f1-8038-09361b1aa836')/microsoft.graph.windowsHealthMonitoringConfiguration/userStatuses/$ref",
+  "userStatuses@odata.navigationLink": "https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations('618b4347-79dc-50f1-8038-09361b1aa836')/microsoft.graph.windowsHealthMonitoringConfiguration/userStatuses",
+  "userStatusOverview@odata.associationLink": "https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations('618b4347-79dc-50f1-8038-09361b1aa836')/microsoft.graph.windowsHealthMonitoringConfiguration/userStatusOverview/$ref",
+  "userStatusOverview@odata.navigationLink": "https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations('618b4347-79dc-50f1-8038-09361b1aa836')/microsoft.graph.windowsHealthMonitoringConfiguration/userStatusOverview",
+  "#microsoft.graph.assign": {
+    "title": "microsoft.graph.assign",
+    "target": "https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations('618b4347-79dc-50f1-8038-09361b1aa836')/microsoft.graph.deviceConfiguration/microsoft.graph.assign"
+  },
+  "#microsoft.graph.assignedAccessMultiModeProfiles": {
+    "title": "microsoft.graph.assignedAccessMultiModeProfiles",
+    "target": "https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations('618b4347-79dc-50f1-8038-09361b1aa836')/microsoft.graph.deviceConfiguration/microsoft.graph.assignedAccessMultiModeProfiles"
+  },
+  "#microsoft.graph.windowsPrivacyAccessControls": {
+    "title": "microsoft.graph.windowsPrivacyAccessControls",
+    "target": "https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations('618b4347-79dc-50f1-8038-09361b1aa836')/microsoft.graph.deviceConfiguration/microsoft.graph.windowsPrivacyAccessControls"
+  },
+  "#microsoft.graph.getOmaSettingPlainTextValue": {
+    "title": "microsoft.graph.getOmaSettingPlainTextValue",
+    "target": "https://graph.microsoft.com/beta/deviceManagement/deviceConfigurations('618b4347-79dc-50f1-8038-09361b1aa836')/microsoft.graph.deviceConfiguration/microsoft.graph.getOmaSettingPlainTextValue"
+  },
+  "assignments": []
+}

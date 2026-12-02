@@ -4,7 +4,7 @@
 The baseline has been designed for, and tested on the following:
 
 ### Device:
-* Windows 11 Enterprise 23H2 Gallery Image
+* Windows 11 Enterprise 24H2 / 26H2 Gallery Image
 * W365 Provisioning Policy configuration:
     * License Type - Enterprise
     * Join Type - Microsoft Entra Joined
@@ -28,11 +28,11 @@ The baseline has been designed for, and tested on the following:
 Access to the W365 host has been tested using the Windows App via a client also running the Windows OIB.
 
 > [!NOTE]
-> The Windows 365 OIB is designed to work as **an addition** to the [Windows OIB](https://github.com/SkipToTheEndpoint/OpenIntuneBaseline/tree/main/WINDOWS). It is recommended to assign the W365 host all Windows OIB policies with the exception of:
-> * BitLocker
-> * Device Health Compliance Policy
+> The Windows 365 OIB is designed to work as **an addition** to the [Windows OIB](/WINDOWS) (v4.0.1+). Assign the W365 Cloud PC all Windows OIB v4.0.1 policies **with the exception of BitLocker** (since Cloud PC virtual disks are encrypted at the host storage layer rather than via guest OS BitLocker):
+> * `Win - OIB - ES - Encryption - D - BitLocker (OS Disk) - v3.7`
+> * `Win - OIB - CP - Device Health - U - BitLocker - v4.0`
 >
-> The above can be achieved using group assignments or Intune filters.
+> Use an Intune Assignment Filter such as `Filter-W365-CloudPCs` (`(device.model -startsWith "Cloud PC")`) to exclude those two BitLocker policies on Cloud PCs. When pairing Windows 365 as the day-to-day productivity desktop accessed from a physical **Privileged Access Workstation ([PAW](/PAW))**, sign into **Windows App** on the PAW using your **standard productivity account** (`user@tenant`), never your Cloud Admin account.
 
 > [!WARNING]
 > The Windows 365 OIB is not designed to protect corporate data if accessed via a **non-corporate** device.
@@ -53,10 +53,10 @@ The Windows 365 OIB has been created with the following Microsoft documentation 
 * https://learn.microsoft.com/en-us/windows-365/enterprise/manage-rdp-device-redirections
 * https://learn.microsoft.com/en-us/windows-365/enterprise/rdp-shortpath-public-networks
 
-### Included Settings
-* Connectivity configuration
-* Resource redirection including restricting clipboard transfer from server to client
-* W365-specific Device Health Compliance policy
+### Included Settings (v1.1)
+* Connectivity configuration (UDP/TCP Shortpath, High encryption, RPC security, disconnect on lock)
+* Resource redirection: blocks **W365 -> Client (PAW)** clipboard transfer and blocks all drive, COM, LPT, and Plug-and-Play redirection (protecting PAW FIDO2 keys), while allowing **Client (PAW) -> W365** paste plus audio, microphone, and webcam redirection for Microsoft Teams
+* W365-specific Device Health Compliance policy (`SecureBoot` + `CodeIntegrity`)
 
 All policies are Settings Catalog and will show in Devices>Configuration Profiles.
 

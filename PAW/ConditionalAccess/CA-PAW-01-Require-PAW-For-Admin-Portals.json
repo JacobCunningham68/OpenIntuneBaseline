@@ -1,0 +1,69 @@
+{
+  "displayName": "CA - PAW - 01 - Require Compliant PAW and Phishing-Resistant MFA for Admin Portals",
+  "state": "enabledForReportingButNotEnforced",
+  "conditions": {
+    "userRiskLevels": [],
+    "signInRiskLevels": [],
+    "clientAppTypes": [
+      "all"
+    ],
+    "applications": {
+      "includeApplications": [
+        "c44b4083-3bb0-49c1-b47d-974e53cbdf3c",
+        "797f4846-ba00-4fd7-ba43-dac1f8f63013",
+        "14d82eec-204b-4c2f-b7e8-296a70dab67e"
+      ],
+      "excludeApplications": []
+    },
+    "users": {
+      "includeUsers": [],
+      "excludeUsers": [],
+      "includeGroups": [
+        "{{SG_PAW_ADMINS_ID}}"
+      ],
+      "excludeGroups": [
+        "{{SG_BREAKGLASS_ADMINS_ID}}"
+      ],
+      "includeRoles": [
+        "62e90394-69f5-4237-9190-012177145e10",
+        "194ae4cb-b126-40b2-bd5b-6091b380977d",
+        "f28a1f50-f6e7-4571-818b-6a12f2af6b6c",
+        "29232cdf-9323-42fd-ade2-1d097af3e4de",
+        "3a2c62db-5318-420d-8d74-23affee5d9d5",
+        "fe930be7-5e62-47db-91af-98c3a49a38b1",
+        "e8611ab8-c189-46e8-94e1-60213ab1f814"
+      ],
+      "excludeRoles": []
+    },
+    "devices": {
+      "deviceFilter": {
+        "mode": "include",
+        "rule": "device.enrollmentProfileName -eq \"PAW\" -or device.deviceCategory -eq \"PAW\""
+      }
+    }
+  },
+  "grantControls": {
+    "operator": "AND",
+    "builtInControls": [
+      "compliantDevice"
+    ],
+    "customAuthenticationFactors": [],
+    "termsOfUse": [],
+    "authenticationStrength": {
+      "id": "00000000-0000-0000-0000-000000000004"
+    }
+  },
+  "sessionControls": {
+    "signInFrequency": {
+      "value": 4,
+      "type": "hours",
+      "authenticationType": "primaryAndSecondaryAuthentication",
+      "frequencyInterval": "timeBased",
+      "isEnabled": true
+    },
+    "persistentBrowser": {
+      "mode": "never",
+      "isEnabled": true
+    }
+  }
+}

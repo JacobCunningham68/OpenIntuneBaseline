@@ -1,0 +1,65 @@
+{
+  "manifestVersion": "1.0",
+  "oibVersion": "v1.1",
+  "platform": "Windows365",
+  "generatedDate": "2026-12-02",
+  "policies": [
+    {
+      "oibId": "182647F4-4455-5F9C-A23B-C49F5A00C478",
+      "name": "Win365 - OIB - Compliance - U - Device Health - v1.0",
+      "platform": "Windows365",
+      "policyType": "CompliancePolicies",
+      "scope": "User",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "Windows365"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "4CB36435-37A8-541C-AEE7-F51C412C4B76",
+      "name": "Win365 - OIB - Device Security - D - Connectivity Settings - v1.0",
+      "platform": "Windows365",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "Windows365"
+      ],
+      "previousVersions": []
+    },
+    {
+      "oibId": "A2F720FD-A25C-593D-9025-67F7EAFEDC4B",
+      "name": "Win365 - OIB - Device Security - D - Resource Redirection - v1.1",
+      "platform": "Windows365",
+      "policyType": "SettingsCatalog",
+      "scope": "Device",
+      "addedIn": "1.0",
+      "status": "active",
+      "supersededBy": [],
+      "conflicts": [],
+      "skuRequirements": "",
+      "licenseRequirements": "",
+      "tags": [
+        "Windows365",
+        "PAW-Boundary"
+      ],
+      "previousVersions": [
+        {
+          "oibVersion": "1.0",
+          "oibId": "A906CE2F-32D2-5662-B3A1-8BB97DB40451"
+        }
+      ]
+    }
+  ]
+}
