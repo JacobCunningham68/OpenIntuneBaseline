@@ -28,7 +28,7 @@
     "devices": {
       "deviceFilter": {
         "mode": "exclude",
-        "rule": "device.enrollmentProfileName -eq \"PAW\" -or device.deviceCategory -eq \"PAW\""
+        "rule": "(device.enrollmentProfileName -eq \"PAW\") -or (device.deviceCategory -eq \"PAW\")"
       }
     }
   },

@@ -278,7 +278,10 @@ $requiredScopes = @(
     'DeviceManagementManagedDevices.ReadWrite.All'
     'Group.ReadWrite.All'
 )
-if ($DeployWindowsApp -or $DeployAdminToolsScript) {
+if ($DeployAdminToolsScript) {
+    $requiredScopes += 'DeviceManagementScripts.ReadWrite.All'
+}
+if ($DeployWindowsApp) {
     $requiredScopes += 'DeviceManagementApps.ReadWrite.All'
 }
 if ($DeployConditionalAccess) {
@@ -335,11 +338,11 @@ if ($DeployAdminToolsScript) {
     Write-Host "`n=== Step 4: Uploading PAW Admin Tooling Platform Script ===" -ForegroundColor Cyan
     $scriptPath = Join-Path $PSScriptRoot 'Install-PAWAdminTools.ps1'
     $scriptName = 'PAW - OIB - Provision PowerShell 7 and M365 Modules - v1.0'
-    $existingScripts = Invoke-GraphGetAll -Uri 'https://graph.microsoft.com/beta/deviceManagement/deviceManagementScripts'
-    if ($existingScripts | Where-Object { (Get-ItemPropertySafe $_ 'displayName') -eq $scriptName }) {
-        Write-Host "  [Skip Existing] $scriptName" -ForegroundColor DarkGray
-    } elseif ($PSCmdlet.ShouldProcess($scriptName, 'Upload Intune Platform Script (SYSTEM, 64-bit)')) {
-        try {
+    try {
+        $existingScripts = Invoke-GraphGetAll -Uri 'https://graph.microsoft.com/beta/deviceManagement/deviceManagementScripts'
+        if ($existingScripts | Where-Object { (Get-ItemPropertySafe $_ 'displayName') -eq $scriptName }) {
+            Write-Host "  [Skip Existing] $scriptName" -ForegroundColor DarkGray
+        } elseif ($PSCmdlet.ShouldProcess($scriptName, 'Upload Intune Platform Script (SYSTEM, 64-bit)')) {
             $b64 = [Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes((Get-Content $scriptPath -Raw)))
             $scriptBody = @{
                 displayName           = $scriptName
@@ -353,79 +356,108 @@ if ($DeployAdminToolsScript) {
             }
             $createdScript = Invoke-GraphJson -Method POST -Uri 'https://graph.microsoft.com/beta/deviceManagement/deviceManagementScripts' -Body $scriptBody
             Write-Host "  [Uploaded] $scriptName ($(Get-ItemPropertySafe $createdScript 'id'))" -ForegroundColor Green
-        } catch {
-            $msg = "[PlatformScript] Failed '$scriptName': $($_.Exception.Message)"
-            Write-Warning "  $msg"
-            $Failures.Add($msg)
         }
+    } catch {
+        $msg = "[PlatformScript] Failed '$scriptName': $($_.Exception.Message)"
+        Write-Warning "  $msg"
+        $Failures.Add($msg)
     }
 }
 
 if ($DeployWindowsApp) {
     Write-Host "`n=== Step 5: Provisioning Windows App (Store ID 9N1F85V9T8BN) for W365 Access ===" -ForegroundColor Cyan
-    $existingApps = Invoke-GraphGetAll -Uri "https://graph.microsoft.com/beta/deviceAppManagement/mobileApps?`$filter=isof('microsoft.graph.winGetApp')"
-    $winApp = $existingApps | Where-Object { (Get-ItemPropertySafe $_ 'packageIdentifier') -eq '9N1F85V9T8BN' } | Select-Object -First 1
-    if ($winApp) {
-        Write-Host "  [Skip Existing] Windows App ($(Get-ItemPropertySafe $winApp 'id'))" -ForegroundColor DarkGray
-    } elseif ($PSCmdlet.ShouldProcess('Windows App (9N1F85V9T8BN)', 'Create Intune New Microsoft Store App')) {
-        try {
+    try {
+        $existingApps = Invoke-GraphGetAll -Uri 'https://graph.microsoft.com/beta/deviceAppManagement/mobileApps'
+        $winApp = $existingApps | Where-Object {
+            (Get-ItemPropertySafe $_ 'packageIdentifier') -eq '9N1F85V9T8BN' -or
+            ((Get-ItemPropertySafe $_ '@odata.type') -eq '#microsoft.graph.winGetApp' -and (Get-ItemPropertySafe $_ 'displayName') -eq 'Windows App')
+        } | Select-Object -First 1
+
+        if ($winApp) {
+            Write-Host "  [Skip Existing] Windows App ($(Get-ItemPropertySafe $winApp 'id'))" -ForegroundColor DarkGray
+        } elseif ($PSCmdlet.ShouldProcess('Windows App (9N1F85V9T8BN)', 'Create Intune New Microsoft Store App')) {
             $appBody = @{
                 '@odata.type'       = '#microsoft.graph.winGetApp'
                 displayName         = 'Windows App'
                 description         = 'Connects PAW administrators to their separate Windows 365 Cloud PC for day-to-day productivity.'
                 publisher           = 'Microsoft Corporation'
                 packageIdentifier   = '9N1F85V9T8BN'
-                repositoryType      = 'microsoftStore'
                 isFeatured          = $false
-                installExperience   = @{ runAsAccount = 'system' }
+                installExperience   = @{
+                    '@odata.type' = '#microsoft.graph.winGetAppInstallExperience'
+                    runAsAccount  = 'system'
+                }
                 roleScopeTagIds     = @('0')
             }
-            $createdApp = Invoke-GraphJson -Method POST -Uri 'https://graph.microsoft.com/beta/deviceAppManagement/mobileApps' -Body $appBody
+            try {
+                $createdApp = Invoke-GraphJson -Method POST -Uri 'https://graph.microsoft.com/beta/deviceAppManagement/mobileApps' -Body $appBody
+            } catch {
+                $appBody['repositoryType'] = 'microsoftStore'
+                $createdApp = Invoke-GraphJson -Method POST -Uri 'https://graph.microsoft.com/beta/deviceAppManagement/mobileApps' -Body $appBody
+            }
             Write-Host "  [Created App] Windows App ($(Get-ItemPropertySafe $createdApp 'id'))" -ForegroundColor Green
-        } catch {
-            $msg = "[WindowsApp] Failed creating Windows App (9N1F85V9T8BN) via Graph: $($_.Exception.Message). You can also add 'Windows App' directly via Intune > Apps > Microsoft Store app (new)."
-            Write-Warning "  $msg"
-            $Failures.Add($msg)
         }
+    } catch {
+        $msg = "[WindowsApp] Failed creating Windows App (9N1F85V9T8BN) via Graph: $($_.Exception.Message). You can also add 'Windows App' directly via Intune > Apps > Microsoft Store app (new)."
+        Write-Warning "  $msg"
+        $Failures.Add($msg)
     }
 }
 
 if ($DeployConditionalAccess) {
     Write-Host "`n=== Step 6: Creating Report-Only Conditional Access Policies ===" -ForegroundColor Cyan
     $caDir = Join-Path $PawRoot 'ConditionalAccess'
-    $existingCa = Invoke-GraphGetAll -Uri 'https://graph.microsoft.com/v1.0/identity/conditionalAccess/policies'
-    $caByName = @{}
-    foreach ($p in $existingCa) {
-        $dn = Get-ItemPropertySafe $p 'displayName'
-        if ($dn) { $caByName[$dn] = Get-ItemPropertySafe $p 'id' }
-    }
-
-    $caTokens = @{
-        '{{SG_PAW_ADMINS_ID}}'        = (Get-ItemPropertySafe $grpPawAdmins 'id')
-        '{{SG_W365_USERS_ID}}'        = (Get-ItemPropertySafe $grpW365Users 'id')
-        '{{SG_BREAKGLASS_ADMINS_ID}}' = (Get-ItemPropertySafe $grpBreakGlass 'id')
-    }
-
-    foreach ($caFile in (Get-ChildItem -Path $caDir -Filter '*.json' | Sort-Object Name)) {
-        $rawCa = Get-Content -Path $caFile.FullName -Raw
-        foreach ($kv in $caTokens.GetEnumerator()) {
-            $rawCa = $rawCa.Replace($kv.Key, $kv.Value)
+    try {
+        $existingCa = Invoke-GraphGetAll -Uri 'https://graph.microsoft.com/v1.0/identity/conditionalAccess/policies'
+        $caByName = @{}
+        foreach ($p in $existingCa) {
+            $dn = Get-ItemPropertySafe $p 'displayName'
+            if ($dn) { $caByName[$dn] = Get-ItemPropertySafe $p 'id' }
         }
-        $caObj = $rawCa | ConvertFrom-Json
-        if ($caByName.ContainsKey($caObj.displayName)) {
-            Write-Host "  [Skip Existing] $($caObj.displayName)" -ForegroundColor DarkGray
-            continue
+
+        $phishStrengthId = '00000000-0000-0000-0000-000000000004'
+        try {
+            $strengths = Invoke-GraphGetAll -Uri 'https://graph.microsoft.com/v1.0/policies/authenticationStrengthPolicies'
+            $phishMatch = $strengths | Where-Object { (Get-ItemPropertySafe $_ 'displayName') -match 'Phishing-resistant' } | Select-Object -First 1
+            if ($phishMatch) {
+                $phishStrengthId = Get-ItemPropertySafe $phishMatch 'id'
+            }
+        } catch {
+            Write-Verbose "Using default Phishing-resistant MFA Authentication Strength ID ($phishStrengthId)"
         }
-        if ($PSCmdlet.ShouldProcess($caObj.displayName, 'Create Conditional Access Policy (Report-Only)')) {
-            try {
-                $createdCa = Invoke-GraphJson -Method POST -Uri 'https://graph.microsoft.com/v1.0/identity/conditionalAccess/policies' -Body $caObj
-                Write-Host "  [Created Report-Only CA] $($caObj.displayName) ($(Get-ItemPropertySafe $createdCa 'id'))" -ForegroundColor Green
-            } catch {
-                $msg = "[ConditionalAccess] Failed '$($caObj.displayName)': $($_.Exception.Message)"
-                Write-Warning "  $msg"
-                $Failures.Add($msg)
+
+        $caTokens = @{
+            '{{SG_PAW_ADMINS_ID}}'                     = (Get-ItemPropertySafe $grpPawAdmins 'id')
+            '{{SG_W365_USERS_ID}}'                     = (Get-ItemPropertySafe $grpW365Users 'id')
+            '{{SG_BREAKGLASS_ADMINS_ID}}'              = (Get-ItemPropertySafe $grpBreakGlass 'id')
+            '{{PHISHING_RESISTANT_AUTH_STRENGTH_ID}}'  = $phishStrengthId
+        }
+
+        foreach ($caFile in (Get-ChildItem -Path $caDir -Filter '*.json' | Sort-Object Name)) {
+            $rawCa = Get-Content -Path $caFile.FullName -Raw
+            foreach ($kv in $caTokens.GetEnumerator()) {
+                $rawCa = $rawCa.Replace($kv.Key, $kv.Value)
+            }
+            $caObj = $rawCa | ConvertFrom-Json
+            if ($caByName.ContainsKey($caObj.displayName)) {
+                Write-Host "  [Skip Existing] $($caObj.displayName)" -ForegroundColor DarkGray
+                continue
+            }
+            if ($PSCmdlet.ShouldProcess($caObj.displayName, 'Create Conditional Access Policy (Report-Only)')) {
+                try {
+                    $createdCa = Invoke-GraphJson -Method POST -Uri 'https://graph.microsoft.com/v1.0/identity/conditionalAccess/policies' -Body $caObj
+                    Write-Host "  [Created Report-Only CA] $($caObj.displayName) ($(Get-ItemPropertySafe $createdCa 'id'))" -ForegroundColor Green
+                } catch {
+                    $msg = "[ConditionalAccess] Failed '$($caObj.displayName)': $($_.Exception.Message)"
+                    Write-Warning "  $msg"
+                    $Failures.Add($msg)
+                }
             }
         }
+    } catch {
+        $msg = "[ConditionalAccess] Could not query Conditional Access policies: $($_.Exception.Message)"
+        Write-Warning "  $msg"
+        $Failures.Add($msg)
     }
 }
 

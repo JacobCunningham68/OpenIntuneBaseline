@@ -9,8 +9,7 @@
     ],
     "applications": {
       "includeApplications": [
-        "c44b4083-3bb0-49c1-b47d-974e53cbdf3c",
-        "797f4846-ba00-4fd7-ba43-dac1f8f63013",
+        "MicrosoftAdminPortals",
         "14d82eec-204b-4c2f-b7e8-296a70dab67e"
       ],
       "excludeApplications": []
@@ -38,7 +37,7 @@
     "devices": {
       "deviceFilter": {
         "mode": "include",
-        "rule": "device.enrollmentProfileName -eq \"PAW\" -or device.deviceCategory -eq \"PAW\""
+        "rule": "(device.enrollmentProfileName -eq \"PAW\") -or (device.deviceCategory -eq \"PAW\")"
       }
     }
   },
@@ -50,7 +49,7 @@
     "customAuthenticationFactors": [],
     "termsOfUse": [],
     "authenticationStrength": {
-      "id": "00000000-0000-0000-0000-000000000004"
+      "id": "{{PHISHING_RESISTANT_AUTH_STRENGTH_ID}}"
     }
   },
   "sessionControls": {
